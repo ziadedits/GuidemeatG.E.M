@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Me G.E.M | The Grand Egyptian Museum</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    
+    <meta name="theme-color" content="#D4AF37"> 
+</head>
+<body class="ltr">
+
+    <audio id="bg-music" loop>
+        <source src="assets/arabian_nights.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-whoosh">
+        <source src="assets/whoosh.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="mute-btn" onclick="toggleMusic()">🔕</div>
+
+    <div class="gallery-home-btn" onclick="goToPage('page-gallery')">
+        <img src="assets/pharaoh_head_icon.png" alt="Gallery Home" id="pharaoh-home-icon">
+    </div>
+
+    <div id="transition-overlay">
+        <div class="jaw-upper"></div>
+        <div class="jaw-lower"></div>
+    </div>
+
+    <main id="app-container">
+
+        <section id="page-signup" class="active-page page-screen">
+            <div class="container pharaoh-card">
+                <h1 class="main-title">Guide Me G.E.M</h1>
+                <p class="subtitle">Enter the Digital Tomb to Explore Ancient Egypt</p>
+                <form onsubmit="event.preventDefault(); goToPage('page-language'); toggleMusic();">
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit" class="pharaoh-btn">Continue</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="page-language" class="page-screen">
+            <div class="container pharaoh-card">
+                <h2>Choose Your Path / اختر مسارك</h2>
+                <div class="lang-options">
+                    <button class="pharaoh-btn" onclick="setLanguage('ar')">
+                        <span style="font-size: 1.5em;">مرحبا</span><br>
+                        العربية
+                    </button>
+                    <button class="pharaoh-btn" onclick="setLanguage('en')">
+                        <span style="font-size: 1.5em;">Welcome</span><br>
+                        English
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-gallery" class="page-screen">
+            <div class="container gallery-content">
+                <h2 id="gallery-title" class="golden-border-text">Select an Artifact</h2>
+                <div class="grid">
+                    <div class="card" onclick="showArtifact('tut')">
+                        <img src="assets/tut_mask.jpg" alt="Tut Mask">
+                        <h3>Tutankhamun's Mask</h3>
+                    </div>
+                    <div class="card" onclick="showArtifact('ramses')">
+                        <img src="assets/ramses.jpg" alt="Ramses II">
+                        <h3>Statue of Ramses II</h3>
+                    </div>
+                    <div class="card" onclick="showArtifact('boat')">
+                        <img src="assets/boat.jpg" alt="Solar Boat">
+                        <h3>Khufu’s Solar Boat</h3>
+                    </div>
+                    <div class="card" onclick="showArtifact('rosetta')">
+                        <img src="assets/rosetta.jpg" alt="Rosetta Stone">
+                        <h3>Rosetta Stone</h3>
+                    </div>
+                    <div class="card" onclick="showArtifact('amenhotep')">
+                        <img src="assets/amenhotep.jpg" alt="Amenhotep III">
+                        <h3>Amenhotep III</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-details" class="page-screen">
+            <button class="back-btn pharaoh-btn" onclick="goToPage('page-gallery')">
+                <span class="rtl-text">⬅ العودة للمعرض</span> 
+                <span class="ltr-text">⬅ Back to Gallery</span>
+            </button>
+            
+            <div class="detail-content">
+                <div class="image-container">
+                    <img id="detail-img" src="" alt="Artifact Image Placeholder">
+                </div>
+                
+                <h2 id="detail-title" class="golden-border-text"></h2>
+                
+                <div class="info-section">
+                    <h3>📖 <span class="rtl-text">نظرة عامة</span> <span class="ltr-text">Overview</span></h3>
+                    <p id="detail-desc"></p>
+                </div>
+                
+                <div class="fun-fact-box pharaoh-box">
+                    <h4>✨ <span class="rtl-text">حقائق ممتعة</span> <span class="ltr-text">Fun Fact:</span></h4>
+                    <p id="detail-fact"></p>
+                </div>
+                
+                <div class="info-section location-box">
+                    <h3>📍 <span class="rtl-text">الموقع في المتحف</span> <span class="ltr-text">Location in GEM</span></h3>
+                    <p id="detail-loc" class="location-text"></p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <div class="chat-icon" onclick="toggleChat()">🤖</div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>Pharaoh Bot | AI Guide</span>
+            <span class="close-btn" onclick="toggleChat()">✖</span>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="bot-msg">Greetings. I am the Pharaoh Bot. Ask me about the museum's treasures.</div>
+        </div>
+        <input type="text" id="chat-input" placeholder="Ask a question..." onkeypress="handleChat(event)">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

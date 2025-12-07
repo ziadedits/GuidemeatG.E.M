@@ -1,0 +1,355 @@
+/* --- THEME & FONTS --- */
+:root {
+    --gold: #D4AF37;
+    --dark-blue: #0F1F38;
+    --black: #050505;
+    --glow: 0 0 15px var(--gold);
+}
+
+body {
+    margin: 0;
+    background-color: var(--black);
+    /* Ensure this path is correct */
+    background-image: url('assets/papyrus_bg.jpg'); 
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--gold);
+    font-family: 'Cinzel', serif; 
+    overflow: hidden; 
+    transition: background-color 0.5s;
+}
+
+/* ARABIC RTL SUPPORT */
+body.rtl {
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* Bi-Lingual Text Control - This ensures only the correct language text is shown */
+.rtl-text { display: none; }
+.ltr-text { display: inline; }
+.rtl .rtl-text { display: inline; }
+.rtl .ltr-text { display: none; }
+
+
+/* --- PAGE NAVIGATION & TRANSITIONS --- */
+.page-screen {
+    display: none; 
+    height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: fadeIn 1s;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: hidden;
+}
+
+.active-page {
+    display: flex;
+    flex-direction: column;
+}
+
+/* SPHINX MOUTH TRANSITION STYLING */
+#transition-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+}
+
+.jaw-upper, .jaw-lower {
+    width: 100%;
+    height: 50%;
+    background: var(--black);
+    /* Ensure this path is correct */
+    background-image: url('assets/sphinx_texture.jpg'); 
+    background-size: cover;
+    position: absolute;
+    transition: transform 1.5s ease-in-out;
+    border-bottom: 5px solid var(--gold);
+    box-shadow: 0 0 20px var(--gold);
+}
+
+.jaw-upper { top: 0; transform: translateY(-100%); }
+.jaw-lower { bottom: 0; transform: translateY(100%); border-top: 5px solid var(--gold); border-bottom: none; }
+
+/* --- UI COMPONENTS --- */
+.mute-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* GALLERY HOME BUTTON STYLING */
+.gallery-home-btn {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    cursor: pointer;
+    display: none; 
+    transition: opacity 0.3s;
+}
+
+.gallery-home-btn img {
+    width: 50px; 
+    height: 50px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.gallery-home-btn:hover {
+    opacity: 0.8;
+}
+
+.pharaoh-card {
+    background: rgba(15, 31, 56, 0.95); 
+    border: 3px solid var(--gold);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: var(--glow);
+    max-width: 400px;
+    width: 90%;
+}
+
+input {
+    display: block;
+    margin: 15px auto;
+    padding: 12px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid var(--gold);
+    color: white;
+    width: 80%;
+    font-size: 1.1rem;
+}
+
+.pharaoh-btn {
+    background: var(--dark-blue);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--glow);
+    transition: 0.3s;
+    margin: 10px;
+    text-transform: uppercase;
+}
+
+.pharaoh-btn:hover {
+    background: var(--gold);
+    color: var(--dark-blue);
+    box-shadow: none;
+}
+
+/* --- GALLERY (PAGE 3) --- */
+.gallery-content {
+    max-width: 1200px;
+}
+.golden-border-text {
+    font-size: 2.5rem;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    border-bottom: 3px double var(--gold);
+    color: var(--gold);
+}
+
+.grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    border: 2px solid var(--gold);
+    padding: 15px;
+    width: 200px;
+    cursor: pointer;
+    background: rgba(0,0,0,0.8);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--gold);
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* --- ARTIFACT DETAIL (PAGE 4) --- */
+#page-details {
+    padding-top: 60px;
+    overflow-y: auto; 
+    justify-content: flex-start;
+}
+
+.detail-content {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(15, 31, 56, 0.95);
+    padding: 30px;
+    border: 3px solid var(--gold);
+    box-shadow: var(--glow);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border: 1px solid var(--gold);
+    margin-bottom: 20px;
+}
+
+.info-section {
+    margin: 30px 0;
+    text-align: justify;
+}
+.info-section h3 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.fun-fact-box {
+    background: rgba(212, 175, 55, 0.1); 
+    border: 1px dashed var(--gold);
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+.fun-fact-box h4 {
+    font-size: 1.2rem;
+    color: #FFD700; 
+}
+
+.back-btn {
+    position: sticky;
+    top: 20px;
+    left: 20px;
+    align-self: flex-start;
+    z-index: 10; 
+    margin-bottom: 10px;
+}
+/* Corrected RTL positioning for back button */
+.rtl .back-btn {
+    left: auto;
+    right: 20px; 
+    align-self: flex-end;
+}
+
+/* --- CHATBOT --- */
+.chat-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 3rem;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+    z-index: 50;
+    background: var(--gold);
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: var(--glow);
+}
+
+.chat-window {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    height: 400px;
+    background: var(--dark-blue);
+    border: 2px solid var(--gold);
+    display: none; 
+    flex-direction: column;
+    z-index: 49;
+    box-shadow: var(--glow);
+}
+
+.chat-header {
+    background: var(--gold);
+    color: var(--dark-blue);
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-family: sans-serif;
+    color: white;
+    text-align: left;
+}
+
+#chat-input {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.bot-msg {
+    text-align: left; 
+    margin: 5px; 
+    color: #D4AF37;
+}
+
+/* --- KEYFRAMES & ANIMATIONS --- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+  40% {transform: translateY(-5px);}
+  60% {transform: translateY(-3px);}
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.5s;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+    .grid {
+        gap: 10px;
+    }
+    .card {
+        width: 45%;
+    }
+    .pharaoh-card {
+        padding: 20px;
+    }
+}
